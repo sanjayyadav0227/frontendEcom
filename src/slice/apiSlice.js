@@ -3,7 +3,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 export const fetchProducts = createAsyncThunk(
   "product/fetchProducts",
   async () => {
-    const res = await fetch("http://localhost:8080/user"); 
+    const res = await fetch("https://backendecom-1-tb7i.onrender.com/user"); 
     const data = await res.json();
     console.log("MongoDB Data:", data); 
     return data;   
