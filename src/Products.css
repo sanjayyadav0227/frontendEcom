@@ -1,0 +1,199 @@
+/* Products.css — Applied to your existing JSX structure
+   Supports: body.dark  AND body.true (if boolean string set directly) */
+
+/* ---------- Theme variables (light by default) ---------- */
+:root{
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --accent-grad: linear-gradient(135deg,#7c3aed 0%,#06b6d4 100%);
+  --price-grad: linear-gradient(90deg,#ff7a18,#af002d);
+  --border: rgba(12,18,32,0.06);
+  --glass: rgba(255,255,255,0.6);
+  --shadow-soft: 0 8px 28px rgba(12,18,32,0.06);
+  --shadow-strong: 0 18px 50px rgba(12,18,32,0.10);
+  --radius: 12px;
+  --gap: 18px;
+  --card-height: 340px;
+}
+
+/* Dark overrides — also match if body class is "true" (string) */
+body.dark, body.true {
+  --bg: #071026;
+  --panel: rgba(6,10,18,0.85);
+  --muted: #9fb4ca;
+  --text: #e6eef8;
+  --accent-grad: linear-gradient(135deg,#9f7aea 0%,#34d399 100%);
+  --price-grad: linear-gradient(90deg,#ff8a65,#ff5f7a);
+  --border: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.04);
+  --shadow-soft: 0 12px 36px rgba(2,6,23,0.6);
+  --shadow-strong: 0 26px 70px rgba(2,6,23,0.7);
+  --card-height: 360px;
+}
+
+/* ---------- Global ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;font-family:Inter, Roboto, "Segoe UI", Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;transition:background 300ms ease,color 300ms ease;}
+.container{max-width:1280px;margin:36px auto;padding:18px;}
+
+/* ---------- Header ---------- */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:12px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.08));
+  border:1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  position:relative;
+  z-index:20;
+}
+
+/* Keep inputs readable even in dark */
+.header input[type="text"], .header select {
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  outline:none;
+  width:260px;
+}
+
+/* header right side (buttons) */
+.header > div:last-child{ display:flex; gap:10px; align-items:center; }
+
+/* buttons */
+.header button{
+  padding:9px 12px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  transition:transform 140ms ease, box-shadow 200ms ease;
+}
+.header button:hover{ transform:translateY(-3px); }
+
+/* gradient primary */
+.btn-gradient{
+  background: var(--accent-grad);
+  color:#fff;
+  box-shadow: var(--shadow-soft);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+/* cart badge */
+.cart-badge{
+  background: linear-gradient(90deg,#ffd36b,#ff6b6b);
+  color:#071026;
+  padding:8px 10px;
+  border-radius:10px;
+  font-weight:800;
+}
+
+/* ---------- Grid: force 5 cards per row ---------- */
+.grid{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns: repeat(5, minmax(0,1fr)); /* exactly 5 per row on wide screens */
+  gap: var(--gap);
+  align-items:start;
+}
+
+/* Card */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+  border-radius:var(--radius);
+  padding:14px;
+  min-height:var(--card-height);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  border:1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms ease;
+  position:relative;
+  overflow:hidden;
+}
+body.dark .card, body.true .card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+/* Hover lift */
+.card:hover{ transform: translateY(-8px) scale(1.01); box-shadow: var(--shadow-strong); }
+
+/* Image */
+.img{
+  width:100%;
+  height:150px;
+  object-fit:contain;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+  padding:6px;
+}
+
+/* Title and meta */
+.card h3{ margin:0; font-size:15px; min-height:44px; color:var(--text); }
+.card p{ margin:4px 0; color:var(--muted); }
+
+/* Price badge top-right */
+.price-badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  padding:8px 10px;
+  border-radius:10px;
+  background: var(--price-grad);
+  color:#fff;
+  font-weight:800;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Meta row */
+.meta{ display:flex; gap:8px; align-items:center; justify-content:center; color:var(--muted); font-size:13px; }
+
+/* actions align to bottom */
+.actions{ display:flex; gap:8px; margin-top:auto; }
+.actions button{ flex:1; padding:10px 12px; border-radius:10px; font-weight:700; cursor:pointer; border:none; }
+.add-btn{ background:linear-gradient(90deg,#34d399,#06b6d4); color:#042029; }
+.remove-btn{ background:transparent; border:1px solid var(--border); color:var(--text); }
+.view-btn{ background:linear-gradient(90deg,#7c3aed,#06b6d4); color:#fff; }
+
+/* ---------- Table view (for your alternate markup) ---------- */
+table{ width:100%; border-collapse:collapse; margin-top:18px; }
+table tr{ display:flex; gap:12px; padding:12px; border-radius:10px; margin-bottom:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid var(--border); align-items:center; }
+table td{ padding:8px; color:var(--muted); flex:1; }
+table img{ width:84px; height:84px; object-fit:contain; border-radius:8px; }
+
+/* Loading and empty */
+.loading{ text-align:center; padding:36px; color:var(--muted); font-size:20px; }
+.empty{ padding:28px; text-align:center; color:var(--muted); }
+
+/* ---------- Responsive breakpoints ---------- */
+/* 4 columns */
+@media (max-width:1200px){ .grid{ grid-template-columns: repeat(4, minmax(0,1fr)); } }
+/* 3 columns */
+@media (max-width:1000px){ .grid{ grid-template-columns: repeat(3, minmax(0,1fr)); } }
+/* 2 columns */
+@media (max-width:720px){
+  .grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .header{ flex-direction:column; align-items:stretch; gap:10px; }
+  .header input[type="text"]{ width:160px; }
+}
+/* 1 column (phones) */
+@media (max-width:420px){
+  .grid{ grid-template-columns: repeat(1, minmax(0,1fr)); }
+  .img{ height:170px; }
+  .card{ min-height:auto; padding:12px; }
+}
+
+/* focus accessibility */
+button:focus, input:focus, select:focus{ outline:3px solid rgba(99,102,241,0.12); outline-offset:2px; border-radius:8px; }

@@ -1,0 +1,112 @@
+body.light {
+  --card-bg: #ffffff;
+  --text-color: #222;
+  --primary: #2d62ff;
+  --hover: #f1f4ff;
+  --border: #ddd;
+}
+
+body.dark {
+  --card-bg: #1d1f24;
+  --text-color: #e5e5e5;
+  --primary: #6a8dff;
+  --hover: #2a2d34;
+  --border: #444;
+}
+
+
+
+/* ===========================
+   TABLE WRAPPER
+=========================== */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+
+/* ===========================
+   TABLE HEADER
+=========================== */
+.product-table thead {
+  background: var(--primary);
+}
+
+.product-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+
+/* ===========================
+   TABLE BODY + ROWS
+=========================== */
+.product-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-table tbody tr:hover {
+  background: var(--hover);
+  transition: 0.2s ease-in-out;
+}
+
+
+/* ===========================
+   IMAGE
+=========================== */
+.table-image {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+
+/* ===========================
+   RESPONSIVE (MOBILE)
+=========================== */
+@media (max-width: 700px) {
+  .product-table th {
+    display: none;
+  }
+
+  .product-table tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .product-table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border: none;
+  }
+
+  .product-table td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .table-image {
+    width: 60px;
+    height: 60px;
+  }
+}
